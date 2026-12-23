@@ -1,0 +1,79 @@
+name: Deploy InfinityFree
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Unggah ke InfinityFree setelah build
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infinityfree-mybeautycycle
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, pdo_sqlite, dom, xml, curl, zip
+          tools: composer:v2
+          coverage: none
+      - name: Uji aplikasi
+        run: |
+          composer install --prefer-dist --no-interaction --no-progress
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+      - name: Build folder htdocs
+        run: bash deploy/infinityfree/build.sh build-infinityfree
+      - name: Instal lftp
+        if: ${{ inputs.deploy }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+      - name: Unggah dengan FTPS
+        if: ${{ inputs.deploy }}
+        shell: bash
+        env:
+          FTP_USERNAME: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
+          FTP_DIRECTORY: ${{ vars.INFINITYFREE_FTP_DIRECTORY }}
+          MBC_APP_ENV: ${{ secrets.INFINITYFREE_APP_ENV }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$FTP_USERNAME" =~ ^[a-zA-Z0-9_]+$ || -z "$LFTP_PASSWORD" ]]; then
+            echo 'Isi INFINITYFREE_FTP_USERNAME dan INFINITYFREE_FTP_PASSWORD di GitHub Secrets.' >&2
+            exit 1
+          fi
+          if [[ ! "$FTP_DIRECTORY" =~ ^/([a-zA-Z0-9.-]+/)?htdocs/?$ ]]; then
+            echo 'Isi INFINITYFREE_FTP_DIRECTORY dengan Directory dari panel domain.' >&2
+            exit 1
+          fi
+          FTP_DIRECTORY="${FTP_DIRECTORY%/}/"
+
+          if [[ -n "$MBC_APP_ENV" ]]; then
+            umask 077
+            printf '%s\n' "$MBC_APP_ENV" > "$RUNNER_TEMP/mybeautycycle.env"
+          fi
+
+          {
+            printf '%s\n' 'set cmd:fail-exit true' 'set ftp:ssl-force true' 'set ftp:ssl-protect-data true'
+            printf '%s\n' 'set ssl:verify-certificate true' 'set net:max-retries 3'
+            printf 'open --env-password -u %s ftp://ftpupload.net:21\n' "$FTP_USERNAME"
+            printf 'mirror --reverse --parallel=2 --no-perms build-infinityfree/htdocs/ %s\n' "$FTP_DIRECTORY"
+            if [[ -n "$MBC_APP_ENV" ]]; then
+              printf 'put "%s" -o "%s_app/.env"\n' "$RUNNER_TEMP/mybeautycycle.env" "$FTP_DIRECTORY"
+            fi
+            printf '%s\n' 'bye'
+          } | lftp --norc
