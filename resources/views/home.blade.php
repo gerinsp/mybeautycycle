@@ -7,7 +7,7 @@
     $guide = $sections->get('guide');
 @endphp
 <section class="hero">
-    <img class="hero-photo" src="{{ asset('assets/' . $hero->image) }}" alt=""
+    <img class="hero-photo" src="{{ asset('assets/' . $hero->imageFile()) }}" alt=""
          width="1440" height="960" fetchpriority="high">
     <div class="wrap hero-layout">
         <div class="hero-copy">
@@ -27,7 +27,7 @@
 
 <section class="section wrap about" id="tentang">
     <div class="about-image">
-        <img src="{{ asset('assets/pengumpulan.webp') }}" width="1100" height="1100" loading="lazy"
+        <img src="{{ asset('assets/pengumpulan.jpg') }}" width="1100" height="1100" loading="lazy"
              alt="Tangan memasukkan botol skincare kosong ke dalam kardus pengumpulan">
     </div>
     <div class="about-copy">

@@ -171,7 +171,7 @@ class BeautyCycleTest extends TestCase
         $this->get(route('admin.dashboard', ['bagian' => 'konten', 'edit' => $content->id]))->assertOk();
         $this->put(route('admin.content.update', $content), [
             'title' => 'Judul Baru', 'description' => 'Deskripsi baru.',
-            'image' => 'pengumpulan.webp', 'cta_label' => 'Cari lokasi',
+            'image' => 'pengumpulan.jpg', 'cta_label' => 'Cari lokasi',
         ])->assertRedirect(route('admin.dashboard', ['bagian' => 'konten']));
         $this->get(route('home'))->assertSee('Judul Baru')->assertSee('Cari lokasi');
     }

@@ -140,7 +140,7 @@ class AdminController extends Controller
 
         if ($content->section === 'hero') {
             $rules += [
-                'image' => ['required', Rule::in(['kemasan-skincare.webp', 'pengumpulan.webp'])],
+                'image' => ['required', Rule::in(['kemasan-skincare.jpg', 'pengumpulan.jpg'])],
                 'cta_label' => ['required', 'string', 'max:60'],
             ];
         }

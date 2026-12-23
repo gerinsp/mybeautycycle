@@ -131,7 +131,7 @@ textarea { resize: vertical; display: block; }
 .footer-bottom { padding-block: .95rem 1.4rem; color: #e1c9b5; border-top: 1px solid #5f4a3d; font-size: .76rem; }
 
 .access-page { display: grid; grid-template-columns: 43% 1fr; min-height: 100vh; }
-.access-photo { display: flex; flex-direction: column; justify-content: space-between; align-items: start; gap: 2rem; padding: clamp(1.5rem, 5vw, 4.5rem); background: linear-gradient(180deg, #25170f96, #25170f20 30%, #25170fe0), #3a261b url("kemasan-skincare.webp") center/cover; color: #fff3e2; }
+.access-photo { display: flex; flex-direction: column; justify-content: space-between; align-items: start; gap: 2rem; padding: clamp(1.5rem, 5vw, 4.5rem); background: linear-gradient(180deg, #25170f96, #25170f20 30%, #25170fe0), #3a261b url("kemasan-skincare.jpg") center/cover; color: #fff3e2; }
 .access-photo p { color: #fff3e2; font: clamp(2rem, 3vw, 3.3rem)/1.05 var(--display); letter-spacing: -.04em; }
 .access-main { padding: clamp(1.4rem, 5vw, 4rem); }
 .access-box { width: min(100%, 28rem); margin: clamp(2.15rem, 6vh, 4.5rem) auto; }

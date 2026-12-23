@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $sections = [
-            'hero' => ['title' => 'Skincare habis. Kemasan lanjut.', 'description' => 'Temukan cara mengumpulkan botol, jar, dan tube kosong dari rutinitas skincare kamu. Mulai dari satu kemasan yang bisa kamu pilah hari ini.', 'image' => 'kemasan-skincare.webp', 'cta_label' => 'Cari titik pengumpulan'],
+            'hero' => ['title' => 'Skincare habis. Kemasan lanjut.', 'description' => 'Temukan cara mengumpulkan botol, jar, dan tube kosong dari rutinitas skincare kamu. Mulai dari satu kemasan yang bisa kamu pilah hari ini.', 'image' => 'kemasan-skincare.jpg', 'cta_label' => 'Cari titik pengumpulan'],
             'about' => ['title' => 'Umur kemasan bisa lebih panjang.', 'description' => 'My Beauty Cycle adalah konsep layanan pengumpulan kemasan skincare, makeup, dan body care. Kami menghubungkan pengguna dengan kampus, salon, komunitas, brand, dan mitra pengolah agar kemasan kosong bisa disalurkan sesuai jenisnya.'],
             'guide' => ['title' => 'Cara mengembalikan kemasan', 'description' => 'Cek ketentuan di titik pengumpulan pilihanmu sebelum membawa kemasan.'],
             'step-1' => ['title' => 'Pilah', 'description' => 'Pisahkan botol kaca, wadah plastik, dan tube. Cek apakah lokasi tujuan menerima jenis kemasanmu.'],

@@ -61,8 +61,8 @@
             @if ($editing?->section === 'hero')
                 <label>Foto utama
                     <select name="image">
-                        <option value="kemasan-skincare.webp" @selected(old('image', $editing->image) === 'kemasan-skincare.webp')>Kemasan skincare</option>
-                        <option value="pengumpulan.webp" @selected(old('image', $editing->image) === 'pengumpulan.webp')>Pengumpulan kemasan</option>
+                        <option value="kemasan-skincare.jpg" @selected(old('image', $editing->imageFile()) === 'kemasan-skincare.jpg')>Kemasan skincare</option>
+                        <option value="pengumpulan.jpg" @selected(old('image', $editing->imageFile()) === 'pengumpulan.jpg')>Pengumpulan kemasan</option>
                     </select>
                 </label>
                 <label>Teks tombol ke titik pengumpulan
