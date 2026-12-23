@@ -69,12 +69,14 @@ jobs:
 
           {
             printf '%s\n' 'set cmd:fail-exit true' 'set ftp:ssl-force true' 'set ftp:ssl-protect-data true'
-            printf '%s\n' 'set ssl:verify-certificate true' 'set net:max-retries 3'
+            printf '%s\n' 'set ssl:verify-certificate true' 'set net:timeout 30' 'set net:max-retries 2'
             printf 'open --env-password -u %s ftp://ftpupload.net:21\n' "$FTP_USERNAME"
             printf 'cd %s\n' "$FTP_DIRECTORY"
             printf '%s\n' 'put build-infinityfree/htdocs/.htaccess -o .htaccess'
-            printf '%s\n' 'lcd build-infinityfree/htdocs'
-            printf '%s\n' 'mirror --reverse --parallel=2 --no-perms --overwrite --max-errors=1'
+            printf '%s\n' 'lcd build-infinityfree/htdocs' 'mkdir -p assets'
+            printf 'put assets/kemasan-skincare.webp -o "%s/assets/kemasan-skincare.webp"\n' "$FTP_DIRECTORY"
+            printf 'put assets/site.css -o "%s/assets/site.css"\n' "$FTP_DIRECTORY"
+            printf '%s\n' 'mirror --reverse --parallel=2 --no-perms --overwrite --max-errors=1 --verbose=1'
             if [[ -n "$MBC_APP_ENV" ]]; then
               printf 'put "%s" -o "%s/_app/.env"\n' "$RUNNER_TEMP/mybeautycycle.env" "$FTP_DIRECTORY"
             fi
