@@ -60,7 +60,7 @@ jobs:
             echo 'Isi INFINITYFREE_FTP_DIRECTORY dengan Directory dari panel domain.' >&2
             exit 1
           fi
-          FTP_DIRECTORY="${FTP_DIRECTORY%/}/"
+          FTP_DIRECTORY="${FTP_DIRECTORY%/}"
 
           if [[ -n "$MBC_APP_ENV" ]]; then
             umask 077
@@ -71,9 +71,12 @@ jobs:
             printf '%s\n' 'set cmd:fail-exit true' 'set ftp:ssl-force true' 'set ftp:ssl-protect-data true'
             printf '%s\n' 'set ssl:verify-certificate true' 'set net:max-retries 3'
             printf 'open --env-password -u %s ftp://ftpupload.net:21\n' "$FTP_USERNAME"
-            printf 'mirror --reverse --parallel=2 --no-perms build-infinityfree/htdocs/ %s\n' "$FTP_DIRECTORY"
+            printf 'cd %s\n' "$FTP_DIRECTORY"
+            printf '%s\n' 'put build-infinityfree/htdocs/.htaccess -o .htaccess'
+            printf '%s\n' 'lcd build-infinityfree/htdocs'
+            printf '%s\n' 'mirror --reverse --parallel=2 --no-perms --overwrite --max-errors=1'
             if [[ -n "$MBC_APP_ENV" ]]; then
-              printf 'put "%s" -o "%s_app/.env"\n' "$RUNNER_TEMP/mybeautycycle.env" "$FTP_DIRECTORY"
+              printf 'put "%s" -o "%s/_app/.env"\n' "$RUNNER_TEMP/mybeautycycle.env" "$FTP_DIRECTORY"
             fi
             printf '%s\n' 'bye'
           } | lftp --norc
